@@ -2,7 +2,7 @@
  "coverage": {
   "snapshots": 126,
   "first_ts": "2026-08-07T23:00:03Z",
-  "last_ts": "2026-12-06T18:30:05Z"
+  "last_ts": "2026-12-07T18:30:05Z"
  },
  "changes": [
   {
@@ -84,9 +84,9 @@
   {
    "kind": "skills",
    "from_snapshot": "insight_20260821T230005318735Z",
-   "to_snapshot": "distill_20260828T183005707484Z",
+   "to_snapshot": "insight_20260828T230003999499Z",
    "ts_from": "2026-08-21T23:00:05Z",
-   "ts_to": "2026-08-28T18:30:05Z",
+   "ts_to": "2026-08-28T23:00:03Z",
    "sha_before": "03850a575075",
    "sha_after": "25ffde5fad6b",
    "files_added": [
