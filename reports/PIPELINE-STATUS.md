@@ -1,22 +1,22 @@
 # Pipeline Status
 
-Last check: 2026-12-10 04:30 JST — `scripts/pipeline_watchdog.sh`
-Next check by: 2026-12-11 05:30 (daily 04:30 run + 1 h)
+Last check: 2026-12-11 04:30 JST — `scripts/pipeline_watchdog.sh`
+Next check by: 2026-12-12 05:30 (daily 04:30 run + 1 h)
 Notified: none (no change in the failing set)
 
-- ✅ distill — last run 12-10 03:52
+- ✅ distill — last run 12-11 03:53
 - ✅ insight — last run 12-05 08:06
 - ✅ weekly-report — weekly-2026-12-04.md (19490 bytes)
 - ✅ weekly-findings — weekly-2026-12-04-findings.md (9896 bytes)
 - ✅ docs-consistency — readings 1 / abstain 0
 - ✅ weekly-chain — weekly-2026-12-04-090005 completed — chain reasons: none
 - ✅ backup — last run 12-07 10:00
-- ✅ sync-data — last sync commit 12-09 05:30
+- ✅ sync-data — last sync commit 12-10 05:30
 - ➖ last-human-gate — last human gate: 2026-11-28 (1 weeks ago)
-- ✅ agent — latest comment report 12-10 01:00
-- ✅ moltbook — 1127 of 1128 API calls in the last 24 h were 2xx
-- ✅ moltbook-7d — latest comment report 2026-12-09
-- ✅ disk — 251 GB free
+- ✅ agent — latest comment report 12-11 01:00
+- ✅ moltbook — 1106 of 1108 API calls in the last 24 h were 2xx
+- ✅ moltbook-7d — latest comment report 2026-12-10
+- ✅ disk — 249 GB free
 - ✅ log-rotation — last rotated 12-07
 
 All scheduled pipelines healthy.
