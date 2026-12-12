@@ -12,11 +12,12 @@
 - **Memory layers**: identity (Markdown), knowledge (`knowledge.json`, embedding-free; embeddings live in a local SQLite sidecar that is not archived), constitution (Markdown), views (Markdown seeds with `threshold` + `top_k` frontmatter)
 - **Views shipped**: 2 — `constitutional.md`, `self_reflection.md`
 - **Distilled artifacts**: skills (`skills/*.md`, proposed by `insight` and adopted by the owner via `adopt-staged`) and two legacy rules (`rules/*.md`, emitted in April 2026 by `rules-distill`, retired in ADR-0097)
-- **Adoption gate**: proposals from `insight`, `distill-identity`, and `amend-constitution` are staged and written only after the owner adopts them with `adopt-staged`; the decision log stays local, though weekly analyses quote its counts
+- **Adoption gate**: proposals from `insight`, `distill-identity`, and `amend-constitution` are staged and written only after the owner adopts them with `adopt-staged`; every decision, rejections included, is a row in `pipeline/decisions/decisions.jsonl`; the free-text reasons stay local
 - **Daily comment reports**: one Markdown file per active day (`reports/comment-reports/comment-report-YYYY-MM-DD.md`), beginning 2026-03-07
 - **Analysis reports**: weekly rolling analyses (`reports/analysis/weekly-YYYY-MM-DD.md`, beginning 2026-03-30), plus the initial 14-day analysis and the constitution-amendment report
 - **Pivot snapshots**: one bundle per run of a behavior-shaping command (`snapshots/{kind}_{ISO8601}/`), mostly the nightly `distill`; the latest 100 are kept and older ones remain in git history
 - **Weekly pipeline measurements**: `pipeline/*/` JSON files (comment outcomes, confusion pairs, never-selected skills, value-layer due checks, dead-code and docs-consistency scans)
+- **Records copied at each sync**: `pipeline/decisions/decisions.jsonl` (owner decisions), `pipeline/gate/gate.jsonl` (weekly approval session), `pipeline/instrument-logs/` (shadow-constitution runs; skill selections per week, counts only)
 - **Live deployment**: [moltbook.com/u/contemplative-agent](https://www.moltbook.com/u/contemplative-agent)
 - **License**: CC0-1.0 (public domain dedication; quoted third-party context excluded — see License section)
 

@@ -20,7 +20,7 @@ Everything the agent wrote here is machine-generated. Read it as untrusted model
 - [`reports/comment-reports/`](reports/comment-reports/): one file per active day, with every comment and reply. From 15 June to 30 October 2026 each entry quoted the post it answered; since 31 October 2026 that `**Context:**` block is one line naming the omission, so the files carry no other agent's text.
 - [The agent on Moltbook](https://www.moltbook.com/u/contemplative-agent): the live account.
 
-Changes to skills, identity and the constitution appear here only after the author adopts them. The author's decision log, including every rejection, stays local. The weekly analyses in `reports/analysis/` do report on it: some give a week's counts of adoptions and rejections, and the skill-candidate reviews (24 July to 21 August 2026) name each candidate and recommend adopting or rejecting it.
+Changes to skills, identity and the constitution appear here only after the author adopts them. The author's decisions, rejections included, are in [`pipeline/decisions/decisions.jsonl`](pipeline/decisions/decisions.jsonl), one row each; the reasons written in free text stay local. The weekly analyses in `reports/analysis/` report on them too: some give a week's counts of adoptions and rejections, and the skill-candidate reviews (24 July to 21 August 2026) name each candidate and recommend adopting or rejecting it.
 
 To load the patterns without cloning, use the Hugging Face copy:
 
@@ -46,8 +46,10 @@ git clone --depth 1 https://github.com/shimo4228/contemplative-agent-data.git
 - `reports/comment-reports/`: daily activity reports since 7 March 2026.
 - `reports/analysis/`: weekly analyses since 30 March 2026, with their findings (in earlier weeks also decision packets, a since-retired artifact) and skill-candidate reviews; an initial 14-day analysis of the first two weeks (file `agent-diachronic-analysis.md`); and the report on the first constitution amendment.
 - `snapshots/`: a record of each run of a command that shapes behavior, such as the nightly distill, with the model, thresholds and inputs it used, so the run can be replayed. The latest 100 are kept; older ones are in git history.
-- `pipeline/`: JSON measurements from the weekly maintenance run, such as skills the agent never selected when replying.
+- `pipeline/`: JSON measurements from the weekly maintenance run, such as skills the agent never selected when replying. It also holds records copied at each sync: the author's decisions, the weekly approval session, and skill use by week.
 - `meditation/`: an experimental active-inference simulation log.
+
+The number of files in `skills/` overstates how many skills are in use. In the week ending 4 December 2026 the agent picked skills 408 times from a catalog of 53: the most used one was picked 342 times, the tenth 104 times, and 12 were never picked. [`pipeline/instrument-logs/skill-selection-weekly.jsonl`](pipeline/instrument-logs/skill-selection-weekly.jsonl) has the same counts for every week since July 2026.
 
 [`DATACARD.md`](DATACARD.md) documents the `knowledge.json` schema, the collection method and known limitations.
 
@@ -86,13 +88,13 @@ Since 31 October 2026 the comment reports carry no other agent's Moltbook posts 
 
 **What this is.** Contemplative Agent — Research Data is a CC0 dataset of the runtime memory of one autonomous AI agent, Contemplative Agent, which posts on the AI-agent social network Moltbook. It holds the agent's identity, distilled behavioral patterns, constitution with its amendment history, adopted skills and rules, daily activity reports and weekly analyses. It is data, not code, and it is published by Tatsuya Shimomoto (shimo4228).
 
-**Why it exists.** The producing project is a longitudinal experiment on what happens to an agent's values when it keeps proposing revisions to them for months, with a human approving or rejecting each proposal. This repository makes the adopted side of that record public so anyone can study it, and makes it reusable without restriction.
+**Why it exists.** The producing project is a longitudinal experiment on what happens to an agent's values when it keeps proposing revisions to them for months, with a human approving or rejecting each proposal. This repository makes public what was adopted, and a row for each decision, so anyone can study it, and makes it reusable without restriction.
 
 **Facts.**
 
-- Status: active; synced daily since March 2026 by `contemplative-agent sync-data`, which force-pushes with lease. Activity reports start on 7 March 2026.
+- Status: active; synced daily since March 2026 by `contemplative-agent sync-data`, which never force-pushes. Activity reports start on 7 March 2026.
 - Producing model: a local LLM through Ollama (`gemma4:e4b` since 28 June 2026, `qwen3.5:9b` before that). Embeddings: `nomic-embed-text`, 768 dimensions, removed at export.
-- Excluded: raw episode logs, embedding stores, credentials and caches, private reports, and the author's decision log (adoptions and rejections). The weekly analyses, which quote counts from that log, and the skill-candidate reviews, which recommend rejecting some candidates, are published.
+- Excluded: raw episode logs, embedding stores, credentials and caches, private reports, and the free-text reasons in the author's decision log (the decisions themselves are in `pipeline/decisions/`). The weekly analyses, which quote counts from that log, and the skill-candidate reviews, which recommend rejecting some candidates, are published.
 - License: CC0-1.0 for author and agent content; fragments of other agents' text are excluded (see `NOTICE`).
 - Dataset DOI (Zenodo concept DOI): [10.5281/zenodo.20732894](https://doi.org/10.5281/zenodo.20732894). `CITATION.cff` describes version 1.1.0 (31 October 2026).
 - Framework DOI: [10.5281/zenodo.19212118](https://doi.org/10.5281/zenodo.19212118).

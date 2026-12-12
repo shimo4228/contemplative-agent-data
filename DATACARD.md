@@ -54,7 +54,7 @@ Each row of the table is one top-level path; the second table covers
 | `reports/comment-reports/` | One file per active day: each comment/reply/post with the internal note and output (the quoted post is omitted since 2026-10-31) | framework report writer | — (record) |
 | `reports/analysis/` | Weekly analyses, the initial 14-day analysis, amendment report, observation ledger | weekly pipeline | see "Analysis documents" |
 | `reports/PIPELINE-STATUS.md` | Status of the last weekly pipeline run | `scripts/weekly-pipeline.sh` | no (reads private logs) |
-| `pipeline/` | Weekly instrument readings, one JSON per series per week, and four files the sync writes (table below) | weekly pipeline scripts, `sync-data` | see "Pipeline instruments" |
+| `pipeline/` | Weekly instrument readings, one JSON per series per week, and the files the sync writes (table below) | weekly pipeline scripts, `sync-data` | see "Pipeline instruments" |
 | `snapshots/{kind}_{ISO8601}/` | Replayability bundle per behavior-producing run | framework (`core/snapshot.py`) | — (record; see Preprocessing) |
 | `meditation/results.json` | Experimental Active Inference (POMDP) belief-update log | `meditation` command | — (**stale**, see note) |
 
@@ -114,7 +114,7 @@ Each file is a reading, not a state. No file carries its generating script, code
 version or inputs in its header; the mapping lives here.
 
 | Series (file count in `pipeline/<series>/` on 2026-10-31) | Generating script (framework repo) | Owning ADR | Consumer | Recompute from public input |
-|---|---|---|---|---|---|
+|---|---|---|---|---|
 | `comment-outcomes` (8) | `scripts/weekly-pipeline.sh` stage 7d (`core/comment_outcomes.py`); the stage was removed on 2026-10-31 (decision D-P1-04-2 = A) | ADR-0106 (log), RFC-0028 | none after 2026-10-31 | no: input is `logs/` |
 | `confusion-pairs` (8) | `scripts/confusion_pair_reading.py`, stage 7c | ADR-0097 | weekly gate | no: input is `logs/` |
 | `dead-code` (13) | `scripts/dead_code_scan.py` (fifth deterministic intake) | ADR-0093 | weekly gate | **yes**: framework repo at the tagged commit |
@@ -124,9 +124,55 @@ version or inputs in its header; the mapping lives here.
 | `value-layer` (14 weekly files) | `scripts/value_layer_due_check.py` | ADR-0091 | weekly gate | no: input is `logs/audit.jsonl` |
 | `value-layer/changes.json`, `value-layer/regime-candidates.json` | `scripts/value_layer_change_series.py`, at every sync | ADR-0010 amendment (P2-05.7) | readers of the regime table | **yes**: from `snapshots/` |
 | `skills-index.json` | `scripts/skills_index.py`, at every sync (same rows as `skills/INDEX.md`) | ADR-0010 amendment (P2-05.8) | readers | live rows yes |
-| `skill-names.json` (from the next sync) | `scripts/skills_index.py --out-names`, at every sync: skill file stem ↔ `name:` for live and retired skills, and `by_name` (`name:` → stems) for the `dormant` names in `never-selected/` | ADR-0010 amendment 2026-10-31 (P3-05.9) | readers of `never-selected/` | live rows yes |
-| `decisions/decisions.jsonl` (from the next sync) | `scripts/decisions_projection.py`, at every sync: one row per `logs/audit.jsonl` row, without the free-text reason, the epistemic counts or the hash chain; paths relative to the runtime home | ADR-0010 amendment 2026-10-31 (P2-05.2, D-P2-05-2 = A) | readers; `scripts/snapshot_resolve.py` | — (record) |
+| `skill-names.json` | `scripts/skills_index.py --out-names`, at every sync: skill file stem ↔ `name:` for live and retired skills, and `by_name` (`name:` → stems) for the `dormant` names in `never-selected/` | ADR-0010 amendment 2026-10-31 (P3-05.9) | readers of `never-selected/` | live rows yes |
+| `decisions/decisions.jsonl` | `scripts/decisions_projection.py`, at every sync: one row per `logs/audit.jsonl` row, without the free-text reason, the epistemic counts or the hash chain; paths relative to the runtime home | ADR-0010 amendment 2026-10-31 (P2-05.2, D-P2-05-2 = A) | readers; `scripts/snapshot_resolve.py` | — (record) |
+| `gate/gate.jsonl` | `scripts/gate_projection.py`, at every sync: the `gate_start`, `gate_record`, `gate_record_amend` and `gate_item` rows of `logs/pipeline-metrics.jsonl`, allowlisted columns only, sorted by `ts` | ADR-0010 amendment 2026-10-31 (P2-05.2) | readers; joins `decisions/decisions.jsonl` on `content_hash` | — (record) |
+| `instrument-logs/constitution-shadow.jsonl` | `scripts/constitution_shadow_projection.py`, at every sync: one row per row of `logs/constitution-shadow.jsonl`, allowlisted columns only, sorted by `ts` | ADR-0092; P2-05.3 | readers; `current_sha256` ties a row to a `constitution/` version | — (record) |
+| `instrument-logs/skill-selection-weekly.jsonl` | `scripts/skill_selection_weekly_projection.py`, at every sync: one row per Saturday-to-Friday week (by the UTC date in the log file name, written once the log has a later date) of the selection rows of `logs/skill-selection-*.jsonl`, counts only | ADR-0076, ADR-0081; P2-05.3 | readers; read beside the store size in `skills-index.json` | — (record) |
 | `regimes.json` | copied at every sync from the framework's `docs/evidence/regimes/regimes.json` (hand-confirmed) | P3-02.1 | readers, figures | — (record) |
+
+**What `pipeline/gate/gate.jsonl` holds.** One row per Saturday-gate event, four kinds. `gate_start`: when the
+gate began, the framework commit (`git_head`) and the gate instructions' digest (`gate_sha12`). `gate_record`: the
+week's counts (insight adopted / rejected / held, identity adopted, dead code deleted / whitelisted / held, skills
+archived / archive candidates / total, docs fixed, census changed, baselines, RFCs filed, reports promoted, T4
+runs), `report_created_at` and `approval_at`, and the signing `approver`. `gate_record_amend`: the same count
+columns, written after the record to correct it; an amend row supersedes the same `run_id`'s counts (it is its own
+row, not merged into the record). `gate_item`: one row per ruled item, with `item` (the gate's short label for the
+item: a file name, an ID or a short label, never the reason), `category`, the recommendation and the decision,
+`rec_original` (when the recommendation was revised before the ruling, the recommendation it was revised from; null
+otherwise), `recommender`, `decided_at`, `approver`, `content_hash` (the matching row in
+`decisions/decisions.jsonl`) and, for a promoted report, the approved bytes' `sha256`. Every value is the value the
+gate wrote; a column a row lacks is null.
+
+**What it does not hold.** The free text the gate writes in prose: the item's `reason` and `note`, the explanation
+that follows a revision (only its `<from>` reaches `rec_original`), the record's verdict sentences (`*_verdict`),
+`constitution_amendment` and `approval_channel`, and the amend row's `note`. Any column not listed above, every
+other event of the log (the weekly chain's stages, roadmap start and end) and `logs/` itself are not published. The
+gate's minutes (weekly-gate Step 7) are `report_created_at - gate_start.ts` plus `gate_record.ts - approval_at`.
+
+**What `pipeline/instrument-logs/constitution-shadow.jsonl` holds.** One row per shadow-constitution run: a
+constitution synthesized from the constitutional patterns alone and compared with the constitution in use. `ts`;
+`verdict` (`ok`, `validation_failed`, or the reason the run abstained); `cosine_vs_current` (cosine between the shadow
+text and the current constitution); `overlap_vs_paper_view` (overlap between the live-seeded and the paper-seeded
+constitutional view's hits; null on rows written before it existed); `current_sha256` (the sha256 of the
+constitution it was compared with: its files' texts, each stripped of leading and trailing whitespace,
+joined by a blank line); `constitution_files` (the constitution's file names). A column a row lacks is
+null.
+
+**What it does not hold.** The prompt, the shadow text and the model's reasoning, or their digests and sizes; the
+ids of the patterns the run used or the paper view found; the patterns' epistemic counts; and every other column of
+the log.
+
+**What `pipeline/instrument-logs/skill-selection-weekly.jsonl` holds.** One row per week, named by its Friday
+(`week_end`; the week runs Saturday to Friday by the UTC date in the log file name; the weekly chain works on JST
+dates, so the two are offset by 9 hours). A week is written once the log has a later date than its Friday; rows
+appended to that Friday's file later can still change it. `selection_rows`: how many times the agent chose which
+skills to load before writing (every outcome, the fail-open ones included). `top_selected`: the ten skills chosen most
+often, with their counts; only names in the catalog shown to the model are counted. `catalog_count`: how many distinct skills the week's catalogs held. `never_selected_count`: how many of those were
+never chosen that week. The store size alone overstates how many skills are in use; read it beside this file.
+
+**What it does not hold.** Any single selection: no row of the log is copied, and neither the names the model
+returned that were not in the catalog, the catalog lists, comment or session ids, nor the prompts and outputs leave.
 
 `ledger-watch` (stage 6c, retired with ADR-0095; one file, 2026-08-14) was removed
 from the tree; git history keeps it. `reports/analysis/README.md` lists the active
@@ -291,6 +337,7 @@ docs/evidence/regimes/regimes.json --render-datacard` (framework repository).
 | R04 | 2026-06-17 | Importance scoring retired; new rows omit the importance field | `knowledge.patterns` | ADR-0056 |
 | R05 | 2026-06-23 | distill@0.60: per-episode grounded distill replaces the batch distill | `knowledge.patterns`, `knowledge.provenance` | ADR-0060 |
 | R06 | 2026-06-28 | Generation model qwen3.5:9b -> gemma4:e4b | `knowledge.patterns`, `comment-reports`, `snapshots` | ADR-0069 |
+| R30 | 2026-06-28 00:54Z | Ollama 0.17.7 -> 0.30.11. nomic-embed-text now lowercases its input, so the whole store (1,154 patterns) was re-embedded under 0.30.11 the same day; generation (still qwen3.5:9b until R06 later that day) is served by the new version | `knowledge.embedding`, `knowledge.patterns`, `comment-reports` | ADR-0069 |
 | R07 | 2026-07-03 | register intervention; retrieval views 7 -> 2 | `comment-reports`, `views` | ADR-0072, ADR-0073 |
 | R08 | 2026-07-12 | Public export drops the 768-dim embeddings from knowledge.json | `knowledge.embedding` | ADR-0010 |
 | R09 | 2026-07-18 | dup-cleanup: no row removed, 96 rows differ only in valid_until | `knowledge.patterns` | - |
@@ -314,10 +361,18 @@ docs/evidence/regimes/regimes.json --render-datacard` (framework repository).
 | R27 | 2026-09-28 15:00Z | score4 relevance gate enforced at t = 0.3 (a different scale from the old 0.82 threshold) | `comment-reports`, `comment-reports.relevance` | RFC-0046, ADR-0113 |
 | R28 | 2026-10-07 | comment-report headings render relevance as P(top) (score4), kept apart from the old-scale range | `comment-reports.relevance` | RFC-0046, ADR-0113 |
 | R29 | 2026-10-10 | Identity adopted: 954 B -> 971 B (not in the 2026-10 roadmap list; found by the change series) | `identity`, `comment-reports` | P2-05.7 |
+| R31 | 2026-10-25 18:30Z | Manifests carry the provenance record (32 keys: code version and commit, prompt digests, value-layer digests, run environment, manifest_schema), and provenance.pipeline_version changes format from distill@0.60 to distill@<framework version>+<commit> | `snapshots`, `knowledge.provenance` | P0-06.4, P1-07.13 |
+| R32 | 2026-10-26 18:30Z | One distill run written by an older build outside the main checkout (its manifest has 16 keys, no serving environment or provenance, and a repair_note); no pattern carries a distilled date of 2026-10-26 or 2026-10-27, and the catch-up run of 2026-10-28T22:31Z carries 341 | `snapshots`, `knowledge.patterns` | RFC-0051 |
+| R33 | 2026-10-31 | Weekly stage 7d removed: the public pipeline/comment-outcomes series ends with comment-outcomes-2026-10-30.json. The log behind it is still written, so a later interval is read privately with read_comment_outcomes(since, until) | `pipeline/comment-outcomes` | ADR-0106, ADR-0124, P1-04.5 |
+| R34 | 2026-11-11 15:00Z | Feed comment order: each feed cycle scores every candidate first and comments on the ones at or above relevance_score4 (t = 0.3, unchanged) highest P(top) first, instead of in arrival order; which posts get comments and when inside a session change, the threshold does not. Per-candidate rank and reason code in logs/feed-order-*.jsonl (private). First session on the new code is 2026-11-11T15:00Z (JST 00:00) | `comment-reports`, `comment-reports.relevance` | RFC-0075, ADR-0113 |
+| R35 | 2026-11-21 03:00Z | Reply selection: each reply cycle scores every counterparty comment it gathers (notifications, the /home activity, the own-post scan) with the feed's score4 question and replies only to the ones at or above relevance_score4 (t = 0.3, unchanged) highest P(top) first, and at most twice to one counterparty on one post in 24 hours, instead of replying to every non-promotional comment in arrival order; which comments get replies, the number of replies a day and their timing inside a session change. Per-candidate rank and reason code in logs/reply-order-*.jsonl (private) | `comment-reports` | RFC-0075, ADR-0113 |
+| R36 | 2026-11-28 03:00Z | Session allocation: each session plans one share of a daily target of 50 comments and replies together (ceil((50 - already posted in the scheduler's 24 h day) / scheduled sessions left in that day, this one included), 0 when none is left) and stops speaking once it is spent, replies first and the feed second, instead of speaking to every candidate that passes until the session ends; the daily cap (300) and relevance_score4 (t = 0.3) are unchanged. In the same change a reply the platform refused with a 429 stays for the next cycle, a notification that names its comment is keyed on that comment (one reply per comment across routes), and a reply episode carries relevance_p_top, so the comment report shows P(top) on replies. How many comments and replies a day, their spread over the day's sessions and the reply relevance column change. Per-candidate reason not_reached_session_quota in logs/feed-order-*.jsonl and logs/reply-order-*.jsonl, the plan on the session-end episode (private) | `comment-reports`, `comment-reports.relevance` | RFC-0075, ADR-0113 |
 
-Ollama before 2026-09-06 is `unknown`: manifests carry the serving environment only
-from that date. 0.30.11 ran from 2026-09-06 to 2026-09-19, 0.34.2 from 2026-09-20
-(R26; the two weight digests did not change).
+Ollama versions: `unknown` until 2026-06-27 (the version replaced on 2026-06-28 was 0.17.7, but when it was
+installed is not recorded); 0.30.11 from 2026-06-28 (R30, recovered from the operator's machine; the manifests
+confirm it from 2026-09-06, when they start to carry the serving environment) to 2026-09-19; 0.34.2 from
+2026-09-20 (R26). The generation weights' digest is `c6eb396dbd59` (gemma4:e4b) since 2026-06-28 and the embedding
+weights' `0a109f422b47` (nomic-embed-text) since at least 2026-04-14; `pipeline/regimes.json` has the history.
 
 ## 4. Preprocessing, cleaning, labeling
 
