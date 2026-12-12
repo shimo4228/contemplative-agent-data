@@ -1,0 +1,33 @@
+{
+  "findings": [
+    {
+      "check": "notes_ref",
+      "file": "rfcs/0081-self-post-seed-block-quote.md",
+      "line": 77,
+      "detail": ".notes/ is gitignored — broken in every clone"
+    },
+    {
+      "check": "rfc_reconcile",
+      "file": "rfcs/0071-mac-lab-readings-calibration.md",
+      "line": 115,
+      "reason": "VERDICT_UNKNOWN",
+      "detail": "verdict 'in_progress' not in dead-band, hold, ready, ask-owner, stale"
+    }
+  ],
+  "count": 2,
+  "readings": {
+    "freshness": [
+      {
+        "file": "docs/CYCLES.md",
+        "generated": "2026-10-31",
+        "source_commit": "235153cc",
+        "commits_behind": 190,
+        "days_old": 42
+      }
+    ]
+  },
+  "errors": [],
+  "readings_count": 1,
+  "abstain_count": 0,
+  "scanned_files": 530
+}
