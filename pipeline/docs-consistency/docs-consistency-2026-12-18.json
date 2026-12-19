@@ -1,0 +1,27 @@
+{
+  "findings": [
+    {
+      "check": "rfc_reconcile",
+      "file": "rfcs/0084-insight-revise-to-gate.md",
+      "line": 74,
+      "reason": "VERDICT_MISSING",
+      "detail": "section has no `verdict:` line"
+    }
+  ],
+  "count": 1,
+  "readings": {
+    "freshness": [
+      {
+        "file": "docs/CYCLES.md",
+        "generated": "2026-10-31",
+        "source_commit": "235153cc",
+        "commits_behind": 231,
+        "days_old": 49
+      }
+    ]
+  },
+  "errors": [],
+  "readings_count": 1,
+  "abstain_count": 0,
+  "scanned_files": 539
+}

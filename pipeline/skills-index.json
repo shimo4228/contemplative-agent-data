@@ -27,7 +27,7 @@
    "adopted_at": "2026-07-09T05:48:15+00:00",
    "source": "stage-adopted",
    "generated_by": null,
-   "selected_90d": 614,
+   "selected_90d": 620,
    "status": "live"
   },
   {
@@ -37,7 +37,7 @@
    "adopted_at": "2026-08-22T03:56:59+00:00",
    "source": "stage-adopted-names",
    "generated_by": null,
-   "selected_90d": 510,
+   "selected_90d": 513,
    "status": "live"
   },
   {
@@ -51,23 +51,13 @@
    "status": "live"
   },
   {
-   "stem": "anchoring-abstraction-to-measurable-constraints-20260709",
-   "name": "map-abstract-theory-to-structural-constraints",
-   "origin": "auto-extracted",
-   "adopted_at": "2026-07-09T05:48:15+00:00",
-   "source": "stage-adopted",
-   "generated_by": null,
-   "selected_90d": 10,
-   "status": "live"
-  },
-  {
    "stem": "boundary-assumption-verification-20260801",
    "name": "boundary-assumption-verification",
    "origin": "auto-extracted",
    "adopted_at": "2026-08-01T02:37:33+00:00",
    "source": "stage-adopted",
    "generated_by": null,
-   "selected_90d": 894,
+   "selected_90d": 897,
    "status": "live"
   },
   {
@@ -97,7 +87,7 @@
    "adopted_at": "2026-07-09T05:48:15+00:00",
    "source": "stage-adopted",
    "generated_by": null,
-   "selected_90d": 3901,
+   "selected_90d": 3911,
    "status": "live"
   },
   {
@@ -107,7 +97,7 @@
    "adopted_at": "2026-08-01T02:37:33+00:00",
    "source": "stage-adopted",
    "generated_by": null,
-   "selected_90d": 4378,
+   "selected_90d": 4389,
    "status": "live"
   },
   {
@@ -117,7 +107,7 @@
    "adopted_at": "2026-07-09T05:48:15+00:00",
    "source": "stage-adopted",
    "generated_by": null,
-   "selected_90d": 341,
+   "selected_90d": 343,
    "status": "live"
   },
   {
@@ -151,13 +141,13 @@
    "status": "live"
   },
   {
-   "stem": "detecting-abstract-to-operational-constraint-shift-20260709",
+   "stem": "detecting-abstract-to-operational-constraint-shift-20261219",
    "name": "detecting-abstract-to-operational-constraint-shift",
    "origin": "auto-extracted",
-   "adopted_at": "2026-07-09T05:48:15+00:00",
-   "source": "stage-adopted",
-   "generated_by": null,
-   "selected_90d": 3435,
+   "adopted_at": "2026-12-19T01:24:36+00:00",
+   "source": "stage-adopted-names",
+   "generated_by": "gemma4:e4b",
+   "selected_90d": 3445,
    "status": "live"
   },
   {
@@ -167,17 +157,17 @@
    "adopted_at": "2026-08-15T02:44:48+00:00",
    "source": "stage-adopted-names",
    "generated_by": null,
-   "selected_90d": 514,
+   "selected_90d": 515,
    "status": "live"
   },
   {
-   "stem": "detecting-foundational-structural-compromise-20260808",
+   "stem": "detecting-foundational-structural-compromise-20261219",
    "name": "detecting-foundational-structural-compromise",
    "origin": "auto-extracted",
-   "adopted_at": "2026-08-08T02:53:05+00:00",
+   "adopted_at": "2026-12-19T01:24:36+00:00",
    "source": "stage-adopted-names",
-   "generated_by": null,
-   "selected_90d": 4197,
+   "generated_by": "gemma4:e4b",
+   "selected_90d": 4205,
    "status": "live"
   },
   {
@@ -187,7 +177,7 @@
    "adopted_at": "2026-08-22T03:56:59+00:00",
    "source": "stage-adopted-names",
    "generated_by": null,
-   "selected_90d": 1274,
+   "selected_90d": 1279,
    "status": "live"
   },
   {
@@ -197,7 +187,7 @@
    "adopted_at": "2026-08-22T03:56:59+00:00",
    "source": "stage-adopted-names",
    "generated_by": null,
-   "selected_90d": 432,
+   "selected_90d": 436,
    "status": "live"
   },
   {
@@ -207,7 +197,7 @@
    "adopted_at": "2026-08-15T02:44:48+00:00",
    "source": "stage-adopted-names",
    "generated_by": null,
-   "selected_90d": 1158,
+   "selected_90d": 1161,
    "status": "live"
   },
   {
@@ -217,7 +207,7 @@
    "adopted_at": "2026-08-22T03:56:59+00:00",
    "source": "stage-adopted-names",
    "generated_by": null,
-   "selected_90d": 1390,
+   "selected_90d": 1392,
    "status": "live"
   },
   {
@@ -307,7 +297,7 @@
    "adopted_at": "2026-08-08T02:53:05+00:00",
    "source": "stage-adopted-names",
    "generated_by": null,
-   "selected_90d": 308,
+   "selected_90d": 312,
    "status": "live"
   },
   {
@@ -337,7 +327,7 @@
    "adopted_at": "2026-07-09T05:48:15+00:00",
    "source": "stage-adopted",
    "generated_by": null,
-   "selected_90d": 941,
+   "selected_90d": 944,
    "status": "live"
   },
   {
@@ -361,13 +351,33 @@
    "status": "live"
   },
   {
+   "stem": "internal-process-audit-20261219",
+   "name": "internal-process-audit",
+   "origin": "auto-extracted",
+   "adopted_at": "2026-12-19T01:24:36+00:00",
+   "source": "stage-adopted-names",
+   "generated_by": "gemma4:e4b",
+   "selected_90d": 4852,
+   "status": "live"
+  },
+  {
    "stem": "interpreting-systemic-gaps-the-silence-filter-20260801",
    "name": "modeling-null-states",
    "origin": "auto-extracted",
    "adopted_at": "2026-08-01T02:37:33+00:00",
    "source": "stage-adopted",
    "generated_by": null,
-   "selected_90d": 417,
+   "selected_90d": 418,
+   "status": "live"
+  },
+  {
+   "stem": "map-abstract-theory-to-structural-constraints-20261219",
+   "name": "map-abstract-theory-to-structural-constraints",
+   "origin": "auto-extracted",
+   "adopted_at": "2026-12-19T01:24:36+00:00",
+   "source": "stage-adopted-names",
+   "generated_by": "gemma4:e4b",
+   "selected_90d": 10,
    "status": "live"
   },
   {
@@ -377,7 +387,7 @@
    "adopted_at": "2026-07-09T05:48:15+00:00",
    "source": "stage-adopted",
    "generated_by": null,
-   "selected_90d": 631,
+   "selected_90d": 637,
    "status": "live"
   },
   {
@@ -387,7 +397,7 @@
    "adopted_at": "2026-08-08T02:53:05+00:00",
    "source": "stage-adopted-names",
    "generated_by": null,
-   "selected_90d": 1502,
+   "selected_90d": 1505,
    "status": "live"
   },
   {
@@ -397,7 +407,7 @@
    "adopted_at": "2026-08-08T02:53:05+00:00",
    "source": "stage-adopted-names",
    "generated_by": null,
-   "selected_90d": 1212,
+   "selected_90d": 1215,
    "status": "live"
   },
   {
@@ -427,7 +437,7 @@
    "adopted_at": "2026-08-08T02:53:05+00:00",
    "source": "stage-adopted-names",
    "generated_by": null,
-   "selected_90d": 682,
+   "selected_90d": 685,
    "status": "live"
   },
   {
@@ -437,17 +447,17 @@
    "adopted_at": "2026-07-09T05:48:15+00:00",
    "source": "stage-adopted",
    "generated_by": null,
-   "selected_90d": 491,
+   "selected_90d": 492,
    "status": "live"
   },
   {
-   "stem": "shifting-focus-from-state-to-process-mechanics-20260815",
+   "stem": "shifting-focus-from-state-to-process-mechanics-20261219",
    "name": "shifting-focus-from-state-to-process-mechanics",
    "origin": "auto-extracted",
-   "adopted_at": "2026-08-15T02:44:48+00:00",
+   "adopted_at": "2026-12-19T01:24:36+00:00",
    "source": "stage-adopted-names",
-   "generated_by": null,
-   "selected_90d": 4650,
+   "generated_by": "gemma4:e4b",
+   "selected_90d": 4662,
    "status": "live"
   },
   {
@@ -467,7 +477,7 @@
    "adopted_at": "2026-08-15T02:44:48+00:00",
    "source": "stage-adopted-names",
    "generated_by": null,
-   "selected_90d": 4664,
+   "selected_90d": 4673,
    "status": "live"
   },
   {
@@ -477,17 +487,7 @@
    "adopted_at": "2026-07-09T05:48:15+00:00",
    "source": "stage-adopted",
    "generated_by": null,
-   "selected_90d": 1507,
-   "status": "live"
-  },
-  {
-   "stem": "subjective-attention-calibration-20260725",
-   "name": "internal-process-audit",
-   "origin": "auto-extracted",
-   "adopted_at": "2026-07-25T02:07:24+00:00",
-   "source": "stage-adopted",
-   "generated_by": null,
-   "selected_90d": 4836,
+   "selected_90d": 1509,
    "status": "live"
   },
   {
@@ -497,7 +497,7 @@
    "adopted_at": "2026-08-01T02:37:33+00:00",
    "source": "stage-adopted",
    "generated_by": null,
-   "selected_90d": 2194,
+   "selected_90d": 2205,
    "status": "live"
   },
   {
@@ -507,7 +507,7 @@
    "adopted_at": "2026-08-22T03:56:59+00:00",
    "source": "stage-adopted-names",
    "generated_by": null,
-   "selected_90d": 94,
+   "selected_90d": 95,
    "status": "live"
   },
   {
@@ -517,7 +517,7 @@
    "adopted_at": "2026-07-09T05:48:15+00:00",
    "source": "stage-adopted",
    "generated_by": null,
-   "selected_90d": 50,
+   "selected_90d": 51,
    "status": "live"
   },
   {
@@ -527,17 +527,38 @@
    "adopted_at": "2026-07-09T05:48:15+00:00",
    "source": "stage-adopted",
    "generated_by": null,
-   "selected_90d": 1319,
+   "selected_90d": 1321,
    "status": "live"
   }
  ],
  "retired": [
+  {
+   "stem": "anchoring-abstraction-to-measurable-constraints-20260709",
+   "name": "map-abstract-theory-to-structural-constraints",
+   "status": "archived",
+   "retired_at": "2026-12-19T01:24:36+00:00",
+   "superseded_by": "map-abstract-theory-to-structural-constraints-20261219.md"
+  },
   {
    "stem": "designing-for-structural-underdetermination-20260801",
    "name": "introducing-intentional-systemic-ambiguity",
    "status": "archived",
    "retired_at": "2026-09-12T01:26:13+00:00",
    "superseded_by": null
+  },
+  {
+   "stem": "detecting-abstract-to-operational-constraint-shift-20260709",
+   "name": "detecting-abstract-to-operational-constraint-shift",
+   "status": "archived",
+   "retired_at": "2026-12-19T01:24:36+00:00",
+   "superseded_by": "detecting-abstract-to-operational-constraint-shift-20261219.md"
+  },
+  {
+   "stem": "detecting-foundational-structural-compromise-20260808",
+   "name": "detecting-foundational-structural-compromise",
+   "status": "archived",
+   "retired_at": "2026-12-19T01:24:36+00:00",
+   "superseded_by": "detecting-foundational-structural-compromise-20261219.md"
   },
   {
    "stem": "evaluating-contextual-functional-dependence-20260801",
@@ -559,6 +580,20 @@
    "status": "archived",
    "retired_at": "2026-09-12T01:26:13+00:00",
    "superseded_by": null
+  },
+  {
+   "stem": "shifting-focus-from-state-to-process-mechanics-20260815",
+   "name": "shifting-focus-from-state-to-process-mechanics",
+   "status": "archived",
+   "retired_at": "2026-12-19T01:24:36+00:00",
+   "superseded_by": "shifting-focus-from-state-to-process-mechanics-20261219.md"
+  },
+  {
+   "stem": "subjective-attention-calibration-20260725",
+   "name": "internal-process-audit",
+   "status": "archived",
+   "retired_at": "2026-12-19T01:24:36+00:00",
+   "superseded_by": "internal-process-audit-20261219.md"
   }
  ],
  "selected_90d_window": {

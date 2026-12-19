@@ -26,11 +26,6 @@
    "status": "live"
   },
   {
-   "stem": "anchoring-abstraction-to-measurable-constraints-20260709",
-   "name": "map-abstract-theory-to-structural-constraints",
-   "status": "live"
-  },
-  {
    "stem": "boundary-assumption-verification-20260801",
    "name": "boundary-assumption-verification",
    "status": "live"
@@ -76,7 +71,7 @@
    "status": "live"
   },
   {
-   "stem": "detecting-abstract-to-operational-constraint-shift-20260709",
+   "stem": "detecting-abstract-to-operational-constraint-shift-20261219",
    "name": "detecting-abstract-to-operational-constraint-shift",
    "status": "live"
   },
@@ -86,7 +81,7 @@
    "status": "live"
   },
   {
-   "stem": "detecting-foundational-structural-compromise-20260808",
+   "stem": "detecting-foundational-structural-compromise-20261219",
    "name": "detecting-foundational-structural-compromise",
    "status": "live"
   },
@@ -181,8 +176,18 @@
    "status": "live"
   },
   {
+   "stem": "internal-process-audit-20261219",
+   "name": "internal-process-audit",
+   "status": "live"
+  },
+  {
    "stem": "interpreting-systemic-gaps-the-silence-filter-20260801",
    "name": "modeling-null-states",
+   "status": "live"
+  },
+  {
+   "stem": "map-abstract-theory-to-structural-constraints-20261219",
+   "name": "map-abstract-theory-to-structural-constraints",
    "status": "live"
   },
   {
@@ -221,7 +226,7 @@
    "status": "live"
   },
   {
-   "stem": "shifting-focus-from-state-to-process-mechanics-20260815",
+   "stem": "shifting-focus-from-state-to-process-mechanics-20261219",
    "name": "shifting-focus-from-state-to-process-mechanics",
    "status": "live"
   },
@@ -238,11 +243,6 @@
   {
    "stem": "structure-authority-tracing-20260709",
    "name": "trace-structural-authority",
-   "status": "live"
-  },
-  {
-   "stem": "subjective-attention-calibration-20260725",
-   "name": "internal-process-audit",
    "status": "live"
   },
   {
@@ -266,8 +266,23 @@
    "status": "live"
   },
   {
+   "stem": "anchoring-abstraction-to-measurable-constraints-20260709",
+   "name": "map-abstract-theory-to-structural-constraints",
+   "status": "archived"
+  },
+  {
    "stem": "designing-for-structural-underdetermination-20260801",
    "name": "introducing-intentional-systemic-ambiguity",
+   "status": "archived"
+  },
+  {
+   "stem": "detecting-abstract-to-operational-constraint-shift-20260709",
+   "name": "detecting-abstract-to-operational-constraint-shift",
+   "status": "archived"
+  },
+  {
+   "stem": "detecting-foundational-structural-compromise-20260808",
+   "name": "detecting-foundational-structural-compromise",
    "status": "archived"
   },
   {
@@ -283,6 +298,16 @@
   {
    "stem": "pre-processing-state-validation-20260725",
    "name": "pre-processing-state-validation",
+   "status": "archived"
+  },
+  {
+   "stem": "shifting-focus-from-state-to-process-mechanics-20260815",
+   "name": "shifting-focus-from-state-to-process-mechanics",
+   "status": "archived"
+  },
+  {
+   "stem": "subjective-attention-calibration-20260725",
+   "name": "internal-process-audit",
    "status": "archived"
   }
  ],
@@ -301,9 +326,6 @@
   ],
   "anchor-analysis-using-embodied-signals": [
    "anchor-analysis-using-embodied-signals-20260709"
-  ],
-  "map-abstract-theory-to-structural-constraints": [
-   "anchoring-abstraction-to-measurable-constraints-20260709"
   ],
   "boundary-assumption-verification": [
    "boundary-assumption-verification-20260801"
@@ -333,12 +355,14 @@
    "defining-bounded-autonomous-governance-20260801"
   ],
   "detecting-abstract-to-operational-constraint-shift": [
+   "detecting-abstract-to-operational-constraint-shift-20261219",
    "detecting-abstract-to-operational-constraint-shift-20260709"
   ],
   "detecting-abstraction-decay-in-context": [
    "detecting-abstraction-decay-in-context-20260815"
   ],
   "detecting-foundational-structural-compromise": [
+   "detecting-foundational-structural-compromise-20261219",
    "detecting-foundational-structural-compromise-20260808"
   ],
   "detecting-rhetorical-discourse-closures": [
@@ -395,8 +419,16 @@
   "identify-systemic-boundary-stressors": [
    "identifying-systemic-boundary-stressors-20260801"
   ],
+  "internal-process-audit": [
+   "internal-process-audit-20261219",
+   "subjective-attention-calibration-20260725"
+  ],
   "modeling-null-states": [
    "interpreting-systemic-gaps-the-silence-filter-20260801"
+  ],
+  "map-abstract-theory-to-structural-constraints": [
+   "map-abstract-theory-to-structural-constraints-20261219",
+   "anchoring-abstraction-to-measurable-constraints-20260709"
   ],
   "articulate-epistemic-boundaries": [
    "mapping-epistemic-boundaries-20260709"
@@ -420,6 +452,7 @@
    "scope-failure-diagnosis-20260709"
   ],
   "shifting-focus-from-state-to-process-mechanics": [
+   "shifting-focus-from-state-to-process-mechanics-20261219",
    "shifting-focus-from-state-to-process-mechanics-20260815"
   ],
   "shifting-focus-to-systemic-degradation-gradient": [
@@ -430,9 +463,6 @@
   ],
   "trace-structural-authority": [
    "structure-authority-tracing-20260709"
-  ],
-  "internal-process-audit": [
-   "subjective-attention-calibration-20260725"
   ],
   "suspend-interpretation-upon-premise-doubt": [
    "suspend-interpretation-upon-premise-doubt-20260801"
