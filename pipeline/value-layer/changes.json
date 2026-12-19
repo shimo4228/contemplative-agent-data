@@ -2,7 +2,7 @@
  "coverage": {
   "snapshots": 127,
   "first_ts": "2026-08-07T23:00:03Z",
-  "last_ts": "2026-12-18T23:00:06Z"
+  "last_ts": "2026-12-19T18:30:05Z"
  },
  "changes": [
   {
@@ -184,6 +184,29 @@
    "sha_after": "766638349aa0",
    "files_added": [],
    "files_removed": []
+  },
+  {
+   "kind": "skills",
+   "from_snapshot": "insight_20261218T230006334375Z",
+   "to_snapshot": "distill_20261219T183005110327Z",
+   "ts_from": "2026-12-18T23:00:06Z",
+   "ts_to": "2026-12-19T18:30:05Z",
+   "sha_before": "42f3cd4302e3",
+   "sha_after": "3700bccf8fdf",
+   "files_added": [
+    "detecting-abstract-to-operational-constraint-shift-20261219.md",
+    "detecting-foundational-structural-compromise-20261219.md",
+    "internal-process-audit-20261219.md",
+    "map-abstract-theory-to-structural-constraints-20261219.md",
+    "shifting-focus-from-state-to-process-mechanics-20261219.md"
+   ],
+   "files_removed": [
+    "anchoring-abstraction-to-measurable-constraints-20260709.md",
+    "detecting-abstract-to-operational-constraint-shift-20260709.md",
+    "detecting-foundational-structural-compromise-20260808.md",
+    "shifting-focus-from-state-to-process-mechanics-20260815.md",
+    "subjective-attention-calibration-20260725.md"
+   ]
   }
  ]
 }
