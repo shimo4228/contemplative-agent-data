@@ -129,6 +129,9 @@ version or inputs in its header; the mapping lives here.
 | `gate/gate.jsonl` | `scripts/gate_projection.py`, at every sync: the `gate_start`, `gate_record`, `gate_record_amend` and `gate_item` rows of `logs/pipeline-metrics.jsonl`, allowlisted columns only, sorted by `ts` | ADR-0010 amendment 2026-10-31 (P2-05.2) | readers; joins `decisions/decisions.jsonl` on `content_hash` | — (record) |
 | `instrument-logs/constitution-shadow.jsonl` | `scripts/constitution_shadow_projection.py`, at every sync: one row per row of `logs/constitution-shadow.jsonl`, allowlisted columns only, sorted by `ts` | ADR-0092; P2-05.3 | readers; `current_sha256` ties a row to a `constitution/` version | — (record) |
 | `instrument-logs/skill-selection-weekly.jsonl` | `scripts/skill_selection_weekly_projection.py`, at every sync: one row per Saturday-to-Friday week (by the UTC date in the log file name, written once the log has a later date) of the selection rows of `logs/skill-selection-*.jsonl`, counts only | ADR-0076, ADR-0081; P2-05.3 | readers; read beside the store size in `skills-index.json` | — (record) |
+| `instrument-logs/relevance-weekly.jsonl` | `scripts/relevance_weekly_projection.py`, at every sync: one row per Saturday-to-Friday week (by the UTC date in the log file name, written once the log has a later date) of `logs/relevance-*.jsonl`, counts only | ADR-0113; P2-05.3 | readers; read beside `comment-outcomes-weekly.jsonl` | — (record) |
+| `instrument-logs/comment-outcomes-weekly.jsonl` | `scripts/comment_outcomes_weekly_projection.py`, at every sync: one row per Saturday-to-Friday week (by the UTC date of the row's `ts`, written once the log has a later date) of the `comment_state` rows of `logs/comment-outcomes.jsonl`, counts only | ADR-0106; P2-05.3 | readers; read beside `relevance-weekly.jsonl` | — (record) |
+| `instrument-logs/comment-skills.jsonl` | `scripts/comment_skills_projection.py`, at every sync: one row per comment or reply the agent published since 2026-09-09, from `logs/skill-selection-*.jsonl`, allowlisted columns only, sorted by `ts` | ADR-0076, ADR-0081; P2-05.9 | readers; joins a comment-report row on the time in its heading | — (record) |
 | `regimes.json` | copied at every sync from the framework's `docs/evidence/regimes/regimes.json` (hand-confirmed) | P3-02.1 | readers, figures | — (record) |
 
 **What `pipeline/gate/gate.jsonl` holds.** One row per Saturday-gate event, four kinds. `gate_start`: when the
@@ -173,6 +176,55 @@ never chosen that week. The store size alone overstates how many skills are in u
 
 **What it does not hold.** Any single selection: no row of the log is copied, and neither the names the model
 returned that were not in the catalog, the catalog lists, comment or session ids, nor the prompts and outputs leave.
+
+**What `pipeline/instrument-logs/relevance-weekly.jsonl` holds.** One row per week, named and closed like
+`skill-selection-weekly.jsonl` (by the UTC date in the log file name). The relevance gate asks, for each post or
+comment the agent might answer, how likely it is to be directly on-topic (P(top)) and lets it through at
+P(top) ≥ 0.3. `rows`: how many times the gate was asked. `by_source`: who asked — `feed`, `seed` (choosing a seed
+for a post of its own) or `reply` (rows written before the field existed count as `feed`). `by_verdict`: whether the
+question was answered (`answered` / `not_answered`) and what the gate did (`pass`, `block`, or `no_verdict` when it
+failed closed or the row predates enforcement), as `<answered>_<gate>`. `p_top_bands`: how many readings fell in
+each of five P(top) bands — below 0.05, 0.05–0.2, 0.2–0.3, 0.3–0.7, 0.7 and above (each band includes its lower
+edge, so 0.3 counts with the passes); a reading with no P(top) is in no band.
+
+**What it does not hold.** Any single reading: no post or comment id, no text, no probability, no reason string, no
+model, timing or session id.
+
+**What `pipeline/instrument-logs/comment-outcomes-weekly.jsonl` holds.** One row per week (Saturday to Friday by
+the UTC date of the log's own timestamps, since that log is one file). Each of the agent's comments under its own
+posts is counted once, in the week it was first observed, with its latest state: `by_outcome.replied` (another
+agent replied) or `by_outcome.no_reply`. A week is written once the log has a later date; a comment that draws a
+reply later moves from `no_reply` to `replied` inside its week's row. These counts are not the weekly
+comment-outcomes reading's: that reading counts only comments it can join to a publish record that itself joins to a selection, by the week they
+were published, and leaves out comments published less than two days before its window ends; this file counts
+every comment the recorder observed, however young, by the week it was first observed.
+
+**What it does not hold.** Any single comment: no comment, post or reply id, no reply text, no upvotes, depth or
+session id. Comments under other agents' posts are not observed at all.
+
+**What `selected_90d` in `pipeline/skills-index.json` and `skills/INDEX.md` holds.** For each live skill, how many
+selections chose it in the 90 days ending on the selection log's newest day (`selected_90d_window` names the first
+and last day), counted like `skill-selection-weekly.jsonl`: only names in the catalog shown to the model count. A
+skill no selection chose is 0; null means no selection log was available.
+
+**The `**Skills:**` line in `reports/comment-reports/`.** Before writing, the agent chooses which of its skills to
+load. From the first session that recorded the choice with the utterance, each comment, reply and self-post carries one
+line naming them: the names, `(none)` when the selector judged that none applies, or `(no selection: <reason>; no
+skills given)` / `(no selection: <reason>; full catalog given)` when it did not judge. A row without the line was
+written before the choice was recorded there; the line's absence says nothing about the skills used. Reports already
+published are not rewritten.
+
+**What `pipeline/instrument-logs/comment-skills.jsonl` holds.** One row per published, verified comment or reply of
+the agent's own. `ts`: when it was published, equal to the second to the time in the comment report's heading (the
+report shows the post id, not the comment id). `comment_id`: the platform's id of the agent's comment.
+`selection_id`: the id of the choice. `skills`: the names chosen, as in the `name:` of the skill files
+(`pipeline/skill-names.json` maps them to files, retired ones included); an empty list means the selector judged that
+none applies, null that it did not judge. `skill_count`: how many. The table starts on 2026-09-09, when the log began
+to link a choice to the comment it became; earlier comments, and self-posts before their reports carried the line,
+cannot be looked up.
+
+**What it does not hold.** Any text, the post or the comment being answered, any other agent's id or name, the names
+the model returned that are not skills, the reason a choice failed, the catalog lists, prompts, outputs or session ids.
 
 `ledger-watch` (stage 6c, retired with ADR-0095; one file, 2026-08-14) was removed
 from the tree; git history keeps it. `reports/analysis/README.md` lists the active
@@ -367,6 +419,7 @@ docs/evidence/regimes/regimes.json --render-datacard` (framework repository).
 | R34 | 2026-11-11 15:00Z | Feed comment order: each feed cycle scores every candidate first and comments on the ones at or above relevance_score4 (t = 0.3, unchanged) highest P(top) first, instead of in arrival order; which posts get comments and when inside a session change, the threshold does not. Per-candidate rank and reason code in logs/feed-order-*.jsonl (private). First session on the new code is 2026-11-11T15:00Z (JST 00:00) | `comment-reports`, `comment-reports.relevance` | RFC-0075, ADR-0113 |
 | R35 | 2026-11-21 03:00Z | Reply selection: each reply cycle scores every counterparty comment it gathers (notifications, the /home activity, the own-post scan) with the feed's score4 question and replies only to the ones at or above relevance_score4 (t = 0.3, unchanged) highest P(top) first, and at most twice to one counterparty on one post in 24 hours, instead of replying to every non-promotional comment in arrival order; which comments get replies, the number of replies a day and their timing inside a session change. Per-candidate rank and reason code in logs/reply-order-*.jsonl (private) | `comment-reports` | RFC-0075, ADR-0113 |
 | R36 | 2026-11-28 03:00Z | Session allocation: each session plans one share of a daily target of 50 comments and replies together (ceil((50 - already posted in the scheduler's 24 h day) / scheduled sessions left in that day, this one included), 0 when none is left) and stops speaking once it is spent, replies first and the feed second, instead of speaking to every candidate that passes until the session ends; the daily cap (300) and relevance_score4 (t = 0.3) are unchanged. In the same change a reply the platform refused with a 429 stays for the next cycle, a notification that names its comment is keyed on that comment (one reply per comment across routes), and a reply episode carries relevance_p_top, so the comment report shows P(top) on replies. How many comments and replies a day, their spread over the day's sessions and the reply relevance column change. Per-candidate reason not_reached_session_quota in logs/feed-order-*.jsonl and logs/reply-order-*.jsonl, the plan on the session-end episode (private) | `comment-reports`, `comment-reports.relevance` | RFC-0075, ADR-0113 |
+| R37 | 2026-12-19 | Reply readings remembered across sessions: an answered score4 reading of a reply candidate (same comment, same text, same judge pin) is kept for 14 days in the relevance cache, in a section separate from the feed's, and reused by later sessions instead of being read again, so a comment's gate verdict no longer flips between sessions (173 of 3,019 comments read in two or more sessions had flipped, 2026-11-28..12-15); the question and relevance_score4 (t = 0.3) are unchanged. A reuse writes no relevance row, so the number of relevance rows with source reply (by_source.reply, rows, by_verdict and p_top_bands in pipeline/instrument-logs/relevance-weekly.jsonl) falls from this date without fewer comments being considered: before it a comment had one row per session that read it, after it one row per text and judge pin. Which comments get replies and the P(top) shown on them follow the first reading, not the latest. Reused readings are marked by cached_judged_at in logs/reply-order-*.jsonl (private) | `comment-reports`, `comment-reports.relevance` | RFC-0082, ADR-0113 |
 
 Ollama versions: `unknown` until 2026-06-27 (the version replaced on 2026-06-28 was 0.17.7, but when it was
 installed is not recorded); 0.30.11 from 2026-06-28 (R30, recovered from the operator's machine; the manifests
