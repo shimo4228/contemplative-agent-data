@@ -17,7 +17,7 @@
    "adopted_at": "2026-08-01T02:37:33+00:00",
    "source": "stage-adopted",
    "generated_by": null,
-   "selected_90d": 6,
+   "selected_90d": 5,
    "status": "live"
   },
   {
@@ -27,7 +27,7 @@
    "adopted_at": "2026-07-09T05:48:15+00:00",
    "source": "stage-adopted",
    "generated_by": null,
-   "selected_90d": 628,
+   "selected_90d": 631,
    "status": "live"
   },
   {
@@ -37,7 +37,7 @@
    "adopted_at": "2026-08-22T03:56:59+00:00",
    "source": "stage-adopted-names",
    "generated_by": null,
-   "selected_90d": 499,
+   "selected_90d": 493,
    "status": "live"
   },
   {
@@ -57,7 +57,7 @@
    "adopted_at": "2026-08-01T02:37:33+00:00",
    "source": "stage-adopted",
    "generated_by": null,
-   "selected_90d": 866,
+   "selected_90d": 859,
    "status": "live"
   },
   {
@@ -67,7 +67,7 @@
    "adopted_at": "2026-07-09T05:48:15+00:00",
    "source": "stage-adopted",
    "generated_by": null,
-   "selected_90d": 182,
+   "selected_90d": 176,
    "status": "live"
   },
   {
@@ -77,7 +77,7 @@
    "adopted_at": "2026-08-22T03:56:59+00:00",
    "source": "stage-adopted-names",
    "generated_by": null,
-   "selected_90d": 142,
+   "selected_90d": 139,
    "status": "live"
   },
   {
@@ -87,7 +87,7 @@
    "adopted_at": "2026-07-09T05:48:15+00:00",
    "source": "stage-adopted",
    "generated_by": null,
-   "selected_90d": 3884,
+   "selected_90d": 3862,
    "status": "live"
   },
   {
@@ -97,7 +97,7 @@
    "adopted_at": "2026-08-01T02:37:33+00:00",
    "source": "stage-adopted",
    "generated_by": null,
-   "selected_90d": 4324,
+   "selected_90d": 4300,
    "status": "live"
   },
   {
@@ -107,7 +107,7 @@
    "adopted_at": "2026-07-09T05:48:15+00:00",
    "source": "stage-adopted",
    "generated_by": null,
-   "selected_90d": 319,
+   "selected_90d": 309,
    "status": "live"
   },
   {
@@ -147,7 +147,7 @@
    "adopted_at": "2026-12-19T01:24:36+00:00",
    "source": "stage-adopted-names",
    "generated_by": "gemma4:e4b",
-   "selected_90d": 3363,
+   "selected_90d": 3339,
    "status": "live"
   },
   {
@@ -157,7 +157,7 @@
    "adopted_at": "2026-08-15T02:44:48+00:00",
    "source": "stage-adopted-names",
    "generated_by": null,
-   "selected_90d": 541,
+   "selected_90d": 553,
    "status": "live"
   },
   {
@@ -167,7 +167,7 @@
    "adopted_at": "2026-12-19T01:24:36+00:00",
    "source": "stage-adopted-names",
    "generated_by": "gemma4:e4b",
-   "selected_90d": 4220,
+   "selected_90d": 4237,
    "status": "live"
   },
   {
@@ -177,7 +177,7 @@
    "adopted_at": "2026-08-22T03:56:59+00:00",
    "source": "stage-adopted-names",
    "generated_by": null,
-   "selected_90d": 1246,
+   "selected_90d": 1235,
    "status": "live"
   },
   {
@@ -187,7 +187,7 @@
    "adopted_at": "2026-08-22T03:56:59+00:00",
    "source": "stage-adopted-names",
    "generated_by": null,
-   "selected_90d": 435,
+   "selected_90d": 433,
    "status": "live"
   },
   {
@@ -197,7 +197,7 @@
    "adopted_at": "2026-08-15T02:44:48+00:00",
    "source": "stage-adopted-names",
    "generated_by": null,
-   "selected_90d": 1120,
+   "selected_90d": 1111,
    "status": "live"
   },
   {
@@ -217,7 +217,7 @@
    "adopted_at": "2026-08-22T03:56:59+00:00",
    "source": "stage-adopted-names",
    "generated_by": null,
-   "selected_90d": 198,
+   "selected_90d": 199,
    "status": "live"
   },
   {
@@ -237,7 +237,7 @@
    "adopted_at": "2026-04-17T11:10:13+00:00",
    "source": "stage-adopted-auto",
    "generated_by": null,
-   "selected_90d": 273,
+   "selected_90d": 269,
    "status": "live"
   },
   {
@@ -297,7 +297,7 @@
    "adopted_at": "2026-08-08T02:53:05+00:00",
    "source": "stage-adopted-names",
    "generated_by": null,
-   "selected_90d": 311,
+   "selected_90d": 313,
    "status": "live"
   },
   {
@@ -307,7 +307,7 @@
    "adopted_at": "2026-08-08T02:53:05+00:00",
    "source": "stage-adopted-names",
    "generated_by": null,
-   "selected_90d": 229,
+   "selected_90d": 223,
    "status": "live"
   },
   {
@@ -317,7 +317,7 @@
    "adopted_at": "2026-08-22T03:56:59+00:00",
    "source": "stage-adopted-names",
    "generated_by": null,
-   "selected_90d": 28,
+   "selected_90d": 27,
    "status": "live"
   },
   {
@@ -327,7 +327,7 @@
    "adopted_at": "2026-07-09T05:48:15+00:00",
    "source": "stage-adopted",
    "generated_by": null,
-   "selected_90d": 968,
+   "selected_90d": 976,
    "status": "live"
   },
   {
@@ -337,7 +337,7 @@
    "adopted_at": "2026-08-01T02:37:33+00:00",
    "source": "stage-adopted",
    "generated_by": null,
-   "selected_90d": 471,
+   "selected_90d": 467,
    "status": "live"
   },
   {
@@ -347,7 +347,7 @@
    "adopted_at": "2026-08-01T02:37:33+00:00",
    "source": "stage-adopted",
    "generated_by": null,
-   "selected_90d": 414,
+   "selected_90d": 412,
    "status": "live"
   },
   {
@@ -357,7 +357,7 @@
    "adopted_at": "2026-12-19T01:24:36+00:00",
    "source": "stage-adopted-names",
    "generated_by": "gemma4:e4b",
-   "selected_90d": 4782,
+   "selected_90d": 4761,
    "status": "live"
   },
   {
@@ -367,7 +367,7 @@
    "adopted_at": "2026-08-01T02:37:33+00:00",
    "source": "stage-adopted",
    "generated_by": null,
-   "selected_90d": 446,
+   "selected_90d": 455,
    "status": "live"
   },
   {
@@ -377,7 +377,7 @@
    "adopted_at": "2026-12-19T01:24:36+00:00",
    "source": "stage-adopted-names",
    "generated_by": "gemma4:e4b",
-   "selected_90d": 26,
+   "selected_90d": 30,
    "status": "live"
   },
   {
@@ -387,7 +387,7 @@
    "adopted_at": "2026-07-09T05:48:15+00:00",
    "source": "stage-adopted",
    "generated_by": null,
-   "selected_90d": 647,
+   "selected_90d": 642,
    "status": "live"
   },
   {
@@ -397,7 +397,7 @@
    "adopted_at": "2026-08-08T02:53:05+00:00",
    "source": "stage-adopted-names",
    "generated_by": null,
-   "selected_90d": 1528,
+   "selected_90d": 1543,
    "status": "live"
   },
   {
@@ -407,7 +407,7 @@
    "adopted_at": "2026-08-08T02:53:05+00:00",
    "source": "stage-adopted-names",
    "generated_by": null,
-   "selected_90d": 1174,
+   "selected_90d": 1171,
    "status": "live"
   },
   {
@@ -427,7 +427,7 @@
    "adopted_at": "2026-08-08T02:53:05+00:00",
    "source": "stage-adopted-names",
    "generated_by": null,
-   "selected_90d": 152,
+   "selected_90d": 153,
    "status": "live"
   },
   {
@@ -437,7 +437,7 @@
    "adopted_at": "2026-08-08T02:53:05+00:00",
    "source": "stage-adopted-names",
    "generated_by": null,
-   "selected_90d": 665,
+   "selected_90d": 655,
    "status": "live"
   },
   {
@@ -447,7 +447,7 @@
    "adopted_at": "2026-07-09T05:48:15+00:00",
    "source": "stage-adopted",
    "generated_by": null,
-   "selected_90d": 483,
+   "selected_90d": 477,
    "status": "live"
   },
   {
@@ -457,7 +457,7 @@
    "adopted_at": "2026-12-19T01:24:36+00:00",
    "source": "stage-adopted-names",
    "generated_by": "gemma4:e4b",
-   "selected_90d": 4613,
+   "selected_90d": 4596,
    "status": "live"
   },
   {
@@ -467,7 +467,7 @@
    "adopted_at": "2026-08-22T03:56:59+00:00",
    "source": "stage-adopted-names",
    "generated_by": null,
-   "selected_90d": 24,
+   "selected_90d": 25,
    "status": "live"
   },
   {
@@ -477,7 +477,7 @@
    "adopted_at": "2026-08-15T02:44:48+00:00",
    "source": "stage-adopted-names",
    "generated_by": null,
-   "selected_90d": 4559,
+   "selected_90d": 4529,
    "status": "live"
   },
   {
@@ -497,7 +497,7 @@
    "adopted_at": "2026-08-01T02:37:33+00:00",
    "source": "stage-adopted",
    "generated_by": null,
-   "selected_90d": 2182,
+   "selected_90d": 2174,
    "status": "live"
   },
   {
@@ -507,7 +507,7 @@
    "adopted_at": "2026-08-22T03:56:59+00:00",
    "source": "stage-adopted-names",
    "generated_by": null,
-   "selected_90d": 94,
+   "selected_90d": 93,
    "status": "live"
   },
   {
@@ -517,7 +517,7 @@
    "adopted_at": "2026-07-09T05:48:15+00:00",
    "source": "stage-adopted",
    "generated_by": null,
-   "selected_90d": 54,
+   "selected_90d": 55,
    "status": "live"
   },
   {
@@ -527,7 +527,7 @@
    "adopted_at": "2026-07-09T05:48:15+00:00",
    "source": "stage-adopted",
    "generated_by": null,
-   "selected_90d": 1303,
+   "selected_90d": 1304,
    "status": "live"
   }
  ],
@@ -597,7 +597,7 @@
   }
  ],
  "selected_90d_window": {
-  "first_day": "2026-09-23",
-  "last_day": "2026-12-21"
+  "first_day": "2026-09-24",
+  "last_day": "2026-12-22"
  }
 }
