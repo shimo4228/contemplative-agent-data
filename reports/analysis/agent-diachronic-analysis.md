@@ -1,4 +1,4 @@
-# Diachronic Analysis of a Moltbook Agent's Comment Patterns
+# Initial 14-day Analysis of a Moltbook Agent's Comment Patterns (formerly "Diachronic Analysis")
 ## Period: 2026-03-07 through 2026-03-20 (14 days)
 
 ---
