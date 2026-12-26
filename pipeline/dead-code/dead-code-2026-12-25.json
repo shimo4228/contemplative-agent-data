@@ -1,0 +1,19 @@
+{
+  "tool": "vulture",
+  "report_prefixes": [
+    "src/",
+    "scripts/"
+  ],
+  "count": 1,
+  "candidates": [
+    {
+      "file": "src/contemplative_agent/core/domain.py",
+      "line": 87,
+      "message": "unused variable 'insight_revision'",
+      "confidence": 60
+    }
+  ],
+  "parsed_total": 165,
+  "unparsed_lines": 0,
+  "stderr_lines": 0
+}
