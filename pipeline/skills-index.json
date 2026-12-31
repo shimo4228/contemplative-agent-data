@@ -37,7 +37,7 @@
    "adopted_at": "2026-08-22T03:56:59+00:00",
    "source": "stage-adopted-names",
    "generated_by": null,
-   "selected_90d": 483,
+   "selected_90d": 482,
    "status": "live"
   },
   {
@@ -57,7 +57,7 @@
    "adopted_at": "2026-08-01T02:37:33+00:00",
    "source": "stage-adopted",
    "generated_by": null,
-   "selected_90d": 805,
+   "selected_90d": 811,
    "status": "live"
   },
   {
@@ -67,7 +67,7 @@
    "adopted_at": "2026-07-09T05:48:15+00:00",
    "source": "stage-adopted",
    "generated_by": null,
-   "selected_90d": 151,
+   "selected_90d": 150,
    "status": "live"
   },
   {
@@ -87,7 +87,7 @@
    "adopted_at": "2026-07-09T05:48:15+00:00",
    "source": "stage-adopted",
    "generated_by": null,
-   "selected_90d": 3794,
+   "selected_90d": 3786,
    "status": "live"
   },
   {
@@ -97,7 +97,7 @@
    "adopted_at": "2026-08-01T02:37:33+00:00",
    "source": "stage-adopted",
    "generated_by": null,
-   "selected_90d": 4227,
+   "selected_90d": 4228,
    "status": "live"
   },
   {
@@ -107,7 +107,7 @@
    "adopted_at": "2026-07-09T05:48:15+00:00",
    "source": "stage-adopted",
    "generated_by": null,
-   "selected_90d": 289,
+   "selected_90d": 285,
    "status": "live"
   },
   {
@@ -117,7 +117,7 @@
    "adopted_at": "2026-08-08T02:53:05+00:00",
    "source": "stage-adopted-names",
    "generated_by": null,
-   "selected_90d": 38,
+   "selected_90d": 37,
    "status": "live"
   },
   {
@@ -147,7 +147,7 @@
    "adopted_at": "2026-12-19T01:24:36+00:00",
    "source": "stage-adopted-names",
    "generated_by": "gemma4:e4b",
-   "selected_90d": 3256,
+   "selected_90d": 3257,
    "status": "live"
   },
   {
@@ -157,7 +157,7 @@
    "adopted_at": "2026-08-15T02:44:48+00:00",
    "source": "stage-adopted-names",
    "generated_by": null,
-   "selected_90d": 621,
+   "selected_90d": 628,
    "status": "live"
   },
   {
@@ -167,7 +167,7 @@
    "adopted_at": "2026-12-19T01:24:36+00:00",
    "source": "stage-adopted-names",
    "generated_by": "gemma4:e4b",
-   "selected_90d": 4372,
+   "selected_90d": 4397,
    "status": "live"
   },
   {
@@ -177,7 +177,7 @@
    "adopted_at": "2026-08-22T03:56:59+00:00",
    "source": "stage-adopted-names",
    "generated_by": null,
-   "selected_90d": 1170,
+   "selected_90d": 1171,
    "status": "live"
   },
   {
@@ -187,7 +187,7 @@
    "adopted_at": "2026-08-22T03:56:59+00:00",
    "source": "stage-adopted-names",
    "generated_by": null,
-   "selected_90d": 457,
+   "selected_90d": 462,
    "status": "live"
   },
   {
@@ -197,7 +197,7 @@
    "adopted_at": "2026-08-15T02:44:48+00:00",
    "source": "stage-adopted-names",
    "generated_by": null,
-   "selected_90d": 1016,
+   "selected_90d": 1002,
    "status": "live"
   },
   {
@@ -207,7 +207,7 @@
    "adopted_at": "2026-08-22T03:56:59+00:00",
    "source": "stage-adopted-names",
    "generated_by": null,
-   "selected_90d": 1352,
+   "selected_90d": 1345,
    "status": "live"
   },
   {
@@ -217,7 +217,7 @@
    "adopted_at": "2026-08-22T03:56:59+00:00",
    "source": "stage-adopted-names",
    "generated_by": null,
-   "selected_90d": 194,
+   "selected_90d": 195,
    "status": "live"
   },
   {
@@ -237,7 +237,7 @@
    "adopted_at": "2026-04-17T11:10:13+00:00",
    "source": "stage-adopted-auto",
    "generated_by": null,
-   "selected_90d": 262,
+   "selected_90d": 260,
    "status": "live"
   },
   {
@@ -297,7 +297,7 @@
    "adopted_at": "2026-08-08T02:53:05+00:00",
    "source": "stage-adopted-names",
    "generated_by": null,
-   "selected_90d": 322,
+   "selected_90d": 325,
    "status": "live"
   },
   {
@@ -307,7 +307,7 @@
    "adopted_at": "2026-08-08T02:53:05+00:00",
    "source": "stage-adopted-names",
    "generated_by": null,
-   "selected_90d": 195,
+   "selected_90d": 193,
    "status": "live"
   },
   {
@@ -327,7 +327,7 @@
    "adopted_at": "2026-07-09T05:48:15+00:00",
    "source": "stage-adopted",
    "generated_by": null,
-   "selected_90d": 1053,
+   "selected_90d": 1058,
    "status": "live"
   },
   {
@@ -337,7 +337,7 @@
    "adopted_at": "2026-08-01T02:37:33+00:00",
    "source": "stage-adopted",
    "generated_by": null,
-   "selected_90d": 444,
+   "selected_90d": 442,
    "status": "live"
   },
   {
@@ -347,7 +347,7 @@
    "adopted_at": "2026-08-01T02:37:33+00:00",
    "source": "stage-adopted",
    "generated_by": null,
-   "selected_90d": 419,
+   "selected_90d": 421,
    "status": "live"
   },
   {
@@ -357,7 +357,7 @@
    "adopted_at": "2026-12-19T01:24:36+00:00",
    "source": "stage-adopted-names",
    "generated_by": "gemma4:e4b",
-   "selected_90d": 4637,
+   "selected_90d": 4614,
    "status": "live"
   },
   {
@@ -367,7 +367,7 @@
    "adopted_at": "2026-08-01T02:37:33+00:00",
    "source": "stage-adopted",
    "generated_by": null,
-   "selected_90d": 528,
+   "selected_90d": 535,
    "status": "live"
   },
   {
@@ -377,7 +377,7 @@
    "adopted_at": "2026-12-19T01:24:36+00:00",
    "source": "stage-adopted-names",
    "generated_by": "gemma4:e4b",
-   "selected_90d": 77,
+   "selected_90d": 84,
    "status": "live"
   },
   {
@@ -387,7 +387,7 @@
    "adopted_at": "2026-07-09T05:48:15+00:00",
    "source": "stage-adopted",
    "generated_by": null,
-   "selected_90d": 661,
+   "selected_90d": 665,
    "status": "live"
   },
   {
@@ -397,7 +397,7 @@
    "adopted_at": "2026-08-08T02:53:05+00:00",
    "source": "stage-adopted-names",
    "generated_by": null,
-   "selected_90d": 1672,
+   "selected_90d": 1685,
    "status": "live"
   },
   {
@@ -407,7 +407,7 @@
    "adopted_at": "2026-08-08T02:53:05+00:00",
    "source": "stage-adopted-names",
    "generated_by": null,
-   "selected_90d": 1107,
+   "selected_90d": 1110,
    "status": "live"
   },
   {
@@ -427,7 +427,7 @@
    "adopted_at": "2026-08-08T02:53:05+00:00",
    "source": "stage-adopted-names",
    "generated_by": null,
-   "selected_90d": 155,
+   "selected_90d": 156,
    "status": "live"
   },
   {
@@ -437,7 +437,7 @@
    "adopted_at": "2026-08-08T02:53:05+00:00",
    "source": "stage-adopted-names",
    "generated_by": null,
-   "selected_90d": 608,
+   "selected_90d": 605,
    "status": "live"
   },
   {
@@ -447,7 +447,7 @@
    "adopted_at": "2026-07-09T05:48:15+00:00",
    "source": "stage-adopted",
    "generated_by": null,
-   "selected_90d": 455,
+   "selected_90d": 457,
    "status": "live"
   },
   {
@@ -457,7 +457,7 @@
    "adopted_at": "2026-12-19T01:24:36+00:00",
    "source": "stage-adopted-names",
    "generated_by": "gemma4:e4b",
-   "selected_90d": 4581,
+   "selected_90d": 4575,
    "status": "live"
   },
   {
@@ -467,7 +467,7 @@
    "adopted_at": "2026-08-22T03:56:59+00:00",
    "source": "stage-adopted-names",
    "generated_by": null,
-   "selected_90d": 24,
+   "selected_90d": 20,
    "status": "live"
   },
   {
@@ -477,7 +477,7 @@
    "adopted_at": "2026-08-15T02:44:48+00:00",
    "source": "stage-adopted-names",
    "generated_by": null,
-   "selected_90d": 4388,
+   "selected_90d": 4383,
    "status": "live"
   },
   {
@@ -487,7 +487,7 @@
    "adopted_at": "2026-07-09T05:48:15+00:00",
    "source": "stage-adopted",
    "generated_by": null,
-   "selected_90d": 1591,
+   "selected_90d": 1603,
    "status": "live"
   },
   {
@@ -497,7 +497,7 @@
    "adopted_at": "2026-08-01T02:37:33+00:00",
    "source": "stage-adopted",
    "generated_by": null,
-   "selected_90d": 2158,
+   "selected_90d": 2165,
    "status": "live"
   },
   {
@@ -507,7 +507,7 @@
    "adopted_at": "2026-08-22T03:56:59+00:00",
    "source": "stage-adopted-names",
    "generated_by": null,
-   "selected_90d": 96,
+   "selected_90d": 94,
    "status": "live"
   },
   {
@@ -517,7 +517,7 @@
    "adopted_at": "2026-07-09T05:48:15+00:00",
    "source": "stage-adopted",
    "generated_by": null,
-   "selected_90d": 60,
+   "selected_90d": 61,
    "status": "live"
   },
   {
@@ -527,7 +527,7 @@
    "adopted_at": "2026-07-09T05:48:15+00:00",
    "source": "stage-adopted",
    "generated_by": null,
-   "selected_90d": 1278,
+   "selected_90d": 1273,
    "status": "live"
   }
  ],
@@ -597,7 +597,7 @@
   }
  ],
  "selected_90d_window": {
-  "first_day": "2026-10-02",
-  "last_day": "2026-12-30"
+  "first_day": "2026-10-03",
+  "last_day": "2026-12-31"
  }
 }
