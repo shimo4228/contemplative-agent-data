@@ -186,7 +186,7 @@
    "status": "live"
   },
   {
-   "stem": "map-abstract-theory-to-structural-constraints-20261219",
+   "stem": "map-abstract-theory-to-structural-constraints-20270102",
    "name": "map-abstract-theory-to-structural-constraints",
    "status": "live"
   },
@@ -293,6 +293,11 @@
   {
    "stem": "mandating-structural-integrity-axioms-20260801",
    "name": "assume-perfect-adversarial-understanding",
+   "status": "archived"
+  },
+  {
+   "stem": "map-abstract-theory-to-structural-constraints-20261219",
+   "name": "map-abstract-theory-to-structural-constraints",
    "status": "archived"
   },
   {
@@ -427,8 +432,9 @@
    "interpreting-systemic-gaps-the-silence-filter-20260801"
   ],
   "map-abstract-theory-to-structural-constraints": [
-   "map-abstract-theory-to-structural-constraints-20261219",
-   "anchoring-abstraction-to-measurable-constraints-20260709"
+   "map-abstract-theory-to-structural-constraints-20270102",
+   "anchoring-abstraction-to-measurable-constraints-20260709",
+   "map-abstract-theory-to-structural-constraints-20261219"
   ],
   "articulate-epistemic-boundaries": [
    "mapping-epistemic-boundaries-20260709"
